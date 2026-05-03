@@ -1,0 +1,34 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. CUSTOMER-PROCESS.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-CUSTOMER-ID      PIC 9(5).
+       01 WS-CUSTOMER-NAME    PIC A(20).
+       01 WS-BALANCE          PIC 9(7)V99.
+       01 WS-STATUS           PIC A(10).
+
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           DISPLAY "ENTER CUSTOMER ID: ".
+           ACCEPT WS-CUSTOMER-ID.
+
+           IF WS-CUSTOMER-ID = 10001
+               MOVE "JOHN DOE" TO WS-CUSTOMER-NAME
+               MOVE 15000.50 TO WS-BALANCE
+           ELSE
+               MOVE "UNKNOWN" TO WS-CUSTOMER-NAME
+               MOVE 0 TO WS-BALANCE
+           END-IF.
+
+           IF WS-BALANCE > 10000
+               MOVE "PREMIUM" TO WS-STATUS
+           ELSE
+               MOVE "STANDARD" TO WS-STATUS
+           END-IF.
+
+           DISPLAY "CUSTOMER NAME: " WS-CUSTOMER-NAME.
+           DISPLAY "BALANCE: " WS-BALANCE.
+           DISPLAY "STATUS: " WS-STATUS.
+
+           STOP RUN.
